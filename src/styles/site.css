@@ -84,67 +84,33 @@ body { background: transparent; }
  */
 .hero {
   display: grid;
-  grid-template-rows: minmax(auto, 1fr) auto;
-  min-height: 100vh; /* taste-skill-ignore: only for browsers without svh; the next line replaces it */
-  min-height: 100svh;
-  padding: var(--bar-h) var(--margin) 0;
-  /* the space set after the last letter may run past the margin on a short, wide window: it is empty, and cut here */
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  padding: var(--bar-h) var(--margin) clamp(2rem, 4vw, 3.5rem);
   overflow-x: clip;
 }
 
-.hero__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: center;
-  padding-block: clamp(1rem, 2.5vw, 2rem);
+.hero__name {
+  container-type: inline-size;
+  padding-top: 0.25rem;
 }
-
-.hero__say {
-  display: grid;
-  gap: clamp(1.25rem, 2vw, 1.75rem);
-  justify-items: start;
-}
-.hero__lead { max-width: 34ch; text-wrap: pretty; }
-
-/*
- * The name, fitted to the content box by measurement (--name-fit, theme.css): one line
- * from margin to margin. The line box is 0.8em with the baseline 0.1em above its foot
- * (Bebas Neue), so the bottom margin puts the feet exactly one page margin above the edge.
- * Without container units the theme's own size stands.
- */
-.hero__name { container-type: inline-size; }
 .hero .monument {
   font-size: calc(100cqw / var(--name-fit));
-  margin: 0 0 calc(var(--margin) - 0.1em) calc(-1 * var(--name-left));
+  margin: 0 0 0 calc(-1 * var(--name-left));
 }
 
-/*
- * A wide, short window (a laptop with its browser bars showing) cannot hold a name as wide
- * as itself: the letters alone would be taller than the room left under the bar and the
- * sentence, and the fold would cut their feet. There the height sets the size (the capitals
- * are 0.7em tall) and the letters are set apart, so the ink still runs margin to margin
- * and the feet still rest one margin above the edge. Six letters have five gaps, and the
- * measured width already holds five of -0.035em: hence (fit + 0.175) below.
- * Never smaller than two thirds of the fitted size: a flatter window scrolls instead.
- */
-@supports (height: 100svh) {
-  @media (min-width: 721px) and (orientation: landscape) {
-    .hero .monument {
-      --name-size: clamp(
-        100cqw / 3.4,
-        (100svh - var(--bar-h) - var(--hero-top-min) - var(--margin)) / 0.7,
-        100cqw / var(--name-fit)
-      );
-      font-size: var(--name-size);
-      letter-spacing: calc((100cqw - (var(--name-fit) + 0.175) * var(--name-size)) / 5);
-    }
-  }
+.hero__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem var(--gap);
 }
+.hero__lead { max-width: 38ch; text-wrap: pretty; }
+.hero__go { flex: none; }
 
 /* ---- the doors ----------------------------------------------------------------------------- */
 
-.doors { padding-block: calc(var(--section) * 0.6) calc(var(--section) / 2); }
+.doors { padding-block: clamp(3rem, 6vw, 5.5rem) calc(var(--section) * 0.45); }
 .doors__title {
   padding-inline: var(--margin);
   margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
@@ -325,13 +291,10 @@ body { background: transparent; }
  * is cropped to it (on the face: the middle of the picture, a little above centre).
  */
 @media (max-width: 720px), (orientation: portrait) {
-  .hero__top {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    padding-block: clamp(1rem, 4vw, 2.5rem);
+  .hero__bottom {
+    flex-direction: column;
+    align-items: start;
   }
-  .hero__say { align-self: center; }
   .hero__lead { max-width: 34ch; }
 }
 

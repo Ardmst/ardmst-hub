@@ -32,22 +32,20 @@ export default function Page() {
       </header>
 
       <main>
-        {/* The first screen: the sentence and action stand on the name. */}
+        {/* The first screen: the name sits right under the bar, with the sentence and action below it (matching portofolio.ardmst.my.id). */}
         <section className="hero" aria-labelledby="name">
-          <div className="hero__top">
-            <div className="hero__say">
-              <p className="lead hero__lead">
-                <span>{SITE.lead[0]}</span> <span>{SITE.lead[1]}</span>
-              </p>
-              <a className="button hero__go" href={SITE.portfolio} data-biro-ink="var(--accent-ink)">
-                See the portfolio
-              </a>
-            </div>
-          </div>
           <div className="hero__name">
             <h1 id="name" className="monument">
               ARDMST
             </h1>
+          </div>
+          <div className="hero__bottom">
+            <p className="lead hero__lead">
+              <span>{SITE.lead[0]}</span> <span>{SITE.lead[1]}</span>
+            </p>
+            <a className="button hero__go" href={SITE.portfolio} data-biro-ink="var(--accent-ink)">
+              See the portfolio
+            </a>
           </div>
         </section>
 
