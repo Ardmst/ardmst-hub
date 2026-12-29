@@ -96,8 +96,8 @@ body { background: transparent; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  align-items: end;
-  padding-block: 0.5rem var(--stand);
+  align-items: center;
+  padding-block: clamp(1rem, 2.5vw, 2rem);
 }
 
 .hero__say {
@@ -327,11 +327,11 @@ body { background: transparent; }
 @media (max-width: 720px), (orientation: portrait) {
   .hero__top {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    align-items: end;
-    padding-top: 0.75rem;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    padding-block: clamp(1rem, 4vw, 2.5rem);
   }
-  .hero__say { align-self: end; }
+  .hero__say { align-self: center; }
   .hero__lead { max-width: 34ch; }
 }
 
