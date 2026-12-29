@@ -66,20 +66,6 @@ export const LINKS: LinkItem[] = [
     },
   },
   {
-    name: "Hermes",
-    href: "https://hermes.ardmst.my.id",
-    note: "Private assistant. Sign-\u2060in\u00a0required",
-    picture: { src: "/doors/hermes.webp", alt: "The Hermes sign-in screen: a lock, the name and one password field" },
-    newTab: true,
-  },
-  {
-    name: "9Router",
-    href: "https://router.ardmst.my.id",
-    note: "AI gateway console. Sign-\u2060in\u00a0required",
-    picture: { src: "/doors/router.webp", alt: "The 9Router sign-in screen: the name over one password field" },
-    newTab: true,
-  },
-  {
     name: "GitHub",
     href: SITE.github,
     note: "Code and experiments",
