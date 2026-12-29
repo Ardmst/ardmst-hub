@@ -61,8 +61,8 @@ export const LINKS: LinkItem[] = [
     href: SITE.portfolio,
     note: "The work, and\u00a0demos you can open",
     picture: {
-      src: "/doors/portfolio.webp",
-      alt: "The first screen of the portfolio: the name ARDMST across the page above a portrait of Rifkhi Ardi Mustaqim",
+      src: "/doors/portfolio.svg",
+      alt: "Portfolio card for portofolio.ardmst.my.id on a midnight blue starry background",
     },
   },
   {
@@ -70,8 +70,8 @@ export const LINKS: LinkItem[] = [
     href: SITE.github,
     note: "Code and experiments",
     picture: {
-      src: "/doors/github.webp",
-      alt: "The GitHub profile of Ardmst: the avatar and name beside the first repositories",
+      src: "/doors/github.svg",
+      alt: "GitHub card for github.com/Ardmst with an Octocat mark and contribution grid",
     },
     newTab: true,
   },
@@ -80,8 +80,8 @@ export const LINKS: LinkItem[] = [
     href: SITE.linkedin,
     note: "The professional version",
     picture: {
-      src: "/doors/linkedin.webp",
-      alt: "Rifkhi Ardi Mustaqim, head and shoulders, in black and white under a tree",
+      src: "/doors/linkedin.svg",
+      alt: "LinkedIn card for linkedin.com/in/ardmst",
     },
     newTab: true,
   },
@@ -89,6 +89,9 @@ export const LINKS: LinkItem[] = [
     name: "Email",
     href: `mailto:${SITE.email}`,
     note: SITE.email,
-    picture: { src: "/doors/email.webp", alt: "Rifkhi Ardi Mustaqim, close up, in round glasses" },
+    picture: {
+      src: "/doors/email.svg",
+      alt: "Email card with an envelope icon and business@ardmst.my.id",
+    },
   },
 ];

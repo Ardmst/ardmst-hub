@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <radialGradient id="g" cx="75%" cy="18%" r="100%">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#143269"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <!-- subtle dot lines -->
+  <g stroke="#d6e2ff" stroke-opacity="0.07" stroke-width="1">
+    <line x1="64" y1="120" x2="576" y2="120"/>
+    <line x1="64" y1="196" x2="576" y2="196"/>
+    <line x1="64" y1="272" x2="576" y2="272"/>
+  </g>
+  <!-- LinkedIn mark -->
+  <rect x="64" y="92" width="112" height="112" rx="14" fill="#a9c7ff"/>
+  <text x="120" y="171" fill="#07183a" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" text-anchor="middle" letter-spacing="-2">in</text>
+  <!-- clean editorial profile lines (no photo) -->
+  <text x="208" y="140" fill="#eceef2" font-family="Impact, 'Arial Narrow', sans-serif" font-size="44" letter-spacing="0.5">RIFKHI ARDI</text>
+  <text x="208" y="176" fill="#9ba3b0" font-family="Georgia, serif" font-size="18">Web Apps · Games · 3D</text>
+  <line x1="64" y1="312" x2="576" y2="312" stroke="#d6e2ff" stroke-opacity="0.14"/>
+  <text x="64" y="346" fill="#eceef2" font-family="Georgia, serif" font-size="18">linkedin.com/in/ardmst</text>
+  <path d="M558 334 L572 334 L572 348 M572 334 L554 352" stroke="#a9c7ff" stroke-width="2" stroke-linecap="square"/>
+</svg>
