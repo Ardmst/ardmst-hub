@@ -18,7 +18,62 @@
   --hero-top-min: calc(11.5rem + var(--stand));
   --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* Matching live portofolio.ardmst.my.id hairlines & raised surface */
+  --line: rgb(31 31 31 / 0.14);
+  --lift: #ffffff;
 }
+
+/*
+ * Dark is what this site opens in (matching live portofolio.ardmst.my.id):
+ * a near-black midnight ground with a breath of blue, and the blue fields turned down to match.
+ */
+:root[data-theme="dark"] {
+  --bg: #0a0b0e;
+  --surface: #111318;
+  --ink: #eceef2;
+  --muted: #9ba3b0;
+  --accent: #a9c7ff;
+  --accent-ink: #07183a;
+  --accent-hover: #d6e4ff;
+  --sky: #10141d;
+  --sky-ink: #e3e9f5;
+  --bloom-1: #8fb4ff;
+  --bloom-2: #5b83dd;
+  --bloom-3: #2a3c66;
+  --field-1: #0e1526;
+  --field-1-ink: #eaf0fc;
+  --field-1-soft: #6c84b3;
+  --dot: rgb(200 214 255 / 0.1);
+  --line: rgb(214 226 255 / 0.12);
+  --lift: #151820;
+}
+
+/* ---- the sky behind the page (Stars, matching portofolio.ardmst.my.id) ------------------------- */
+
+body { background: transparent; }
+.sky {
+  --sky-low: #dbe7ff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background: radial-gradient(135% 125% at 50% 8%, var(--bg) 42%, var(--sky-low) 112%);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .sky { --sky-low: #21458f; }
+.sky__stars {
+  width: 100%;
+  height: 100%;
+  color: #3b5b94;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+:root[data-theme="dark"] .sky__stars { color: #e8efff; }
+.sky__stars[data-on] { opacity: 1; }
 
 /* ---- the first screen ------------------------------------------------------------------ */
 
@@ -135,8 +190,9 @@
   align-items: last baseline;
   padding-block: var(--gap) calc(var(--gap) - 0.15 * var(--step-head));
 }
+.doors .row:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
 .doors a.row:hover,
-.doors a.row:focus-visible { padding-left: var(--margin); }
+.doors a.row:focus-visible { background: var(--sky); color: var(--sky-ink); padding-left: var(--margin); }
 
 .doors .row__name { transition: translate var(--dur) var(--ease); }
 /* pretty, not balance: a balanced note broke after "and"; the notes carry no-break spaces where two words belong together */
@@ -168,6 +224,44 @@
 .doors a.row[data-biro-held] .row__pic > img { opacity: 0; }
 /* The held picture stands beside the name: the name stays where the kit measured it. */
 .doors a.row[data-biro-held]:hover .row__name { translate: 0 0; }
+
+/* ---- footer support credit (compact Cartesia Startups lockup) ------------------------------- */
+
+.close__legal {
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--field-1-ink) 14%, transparent);
+}
+.close__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+.close__support {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.close__support-label {
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--field-1-soft);
+}
+.close__support-link {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.close__support-link:hover { opacity: 0.78; }
+.close__support-logo {
+  height: 16px;
+  width: auto;
+}
 
 /* ---- the 404 page: one line and the way back ------------------------------------------------ */
 
@@ -303,4 +397,8 @@
   /* an address is one unbreakable word: on the narrowest phones it may break anywhere rather than run under the picture */
   .doors .row__note { grid-area: note; justify-self: start; max-width: none; overflow-wrap: anywhere; }
   .doors .row__pic { grid-area: pic; border-width: 0.375rem; }
+
+  .close__legal { align-items: flex-start; }
+  .close__meta { flex-direction: column; gap: 0.2rem; }
+  .close__support { flex-wrap: wrap; gap: 0.5rem; }
 }

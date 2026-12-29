@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { LINKS, SITE } from "@/lib/site";
+import { LINKS, SITE, SUPPORTED_BY } from "@/lib/site";
 
 /**
  * ardmst.my.id: the door to every site. A server component, fully static.
@@ -135,8 +135,30 @@ export default function Page() {
             </span>
           </p>
           <div className="close__legal">
-            <span>© 2026 {SITE.fullName}</span>
-            <span>{SITE.email}</span>
+            <div className="close__meta">
+              <span>© 2026 {SITE.fullName}</span>
+              <span>{SITE.email}</span>
+            </div>
+            <div className="close__support">
+              <span className="close__support-label">{SUPPORTED_BY.heading}</span>
+              <a
+                className="close__support-link"
+                href={SUPPORTED_BY.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${SUPPORTED_BY.name} (opens in a new tab)`}
+              >
+                <img
+                  className="close__support-logo"
+                  src={SUPPORTED_BY.logo.src}
+                  width={SUPPORTED_BY.logo.width}
+                  height={SUPPORTED_BY.logo.height}
+                  alt={SUPPORTED_BY.logo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
           </div>
           <p className="monument" aria-hidden="true">
             ARDMST

@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { EB_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import { SheetKit } from "@/components/SheetKit";
+import { Stars } from "@/components/Stars";
 import { SITE } from "@/lib/site";
 import "@/styles/theme.css";
 import "@/styles/sheet-kit.css";
@@ -72,23 +73,23 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// No theme-color: the visitor can turn the sheet dark, and a fixed white browser bar would
-// sit over a dark page. theme.css sets color-scheme with the theme instead.
+export const viewport: Viewport = { themeColor: "#0a0b0e" };
 
 /**
  * Runs before first paint: marks the document as scripted (`js`), so entrances only hide
- * content when script really runs, and applies a stored dark theme without a flash.
- * The OS preference is deliberately not followed.
+ * content when script really runs. Dark is the default (matching portofolio.ardmst.my.id),
+ * so it also shows without script; a visitor who chose Light keeps it.
  */
-const HEAD = `(function(d){d.classList.add('js');try{if(localStorage.getItem('ardmst-theme')==='dark')d.dataset.theme='dark'}catch(e){}})(document.documentElement)`;
+const HEAD = `(function(d){d.classList.add('js');try{if(localStorage.getItem('ardmst-theme')==='light')d.removeAttribute('data-theme')}catch(e){}})(document.documentElement)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bebasNeue.variable} ${garamond.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bebasNeue.variable} ${garamond.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD }} />
       </head>
       <body>
+        <Stars />
         {children}
         <SheetKit />
       </body>

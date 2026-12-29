@@ -26,6 +26,19 @@ export const SITE = {
   lead: ["Rifkhi Ardi Mustaqim builds web apps and games in Indonesia.", "Every site he runs starts here."],
 } as const;
 
+export const SUPPORTED_BY = {
+  heading: "Supported by",
+  name: "Cartesia Startups",
+  href: "https://www.cartesia.ai/startups",
+  logo: {
+    /** Footer is always dark (--field-1: #1f1f1f in light, #0e1526 in dark), so the inverted white+green SVG fits both themes. */
+    src: "/brands/cartesia-startups-inverted.svg",
+    width: 604,
+    height: 62,
+    alt: "Cartesia Startups",
+  },
+} as const;
+
 export type LinkItem = {
   /** The row's name, set in capitals at display size. Keep it to one or two words. */
   name: string;
