@@ -181,6 +181,7 @@ body { background: transparent; }
   display: block;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
+  transition: opacity 200ms linear;
 }
 .doors .row:nth-child(even) .row__pic { border-color: var(--line); }
 .doors .row__pic > img { transition: transform 700ms var(--ease-soft), opacity 200ms linear; }
@@ -194,9 +195,13 @@ body { background: transparent; }
 
 /*
  * While the pointer holds a row's picture (the kit marks the row), the row's own copy
- * steps out of its mount: the picture is in one place, never two.
+ * steps out cleanly: the picture is in one place, never two, with no empty box left behind.
  */
-.doors a.row[data-biro-held] .row__pic > img { opacity: 0; }
+.doors a.row[data-biro-held] .row__pic {
+  opacity: 0;
+  transition: opacity 160ms linear;
+  transition-delay: 0ms;
+}
 /* The held picture stands beside the name: the name stays where the kit measured it. */
 .doors a.row[data-biro-held]:hover .row__name { translate: 0 0; }
 

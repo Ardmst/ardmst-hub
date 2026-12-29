@@ -79,7 +79,7 @@ export default function Page() {
                   {link.newTab ? <span className="sr-only"> (opens in a new tab)</span> : null}
                 </span>
                 <span className="row__pic pic" data-rise style={step(2)}>
-                  <img src={link.picture.src} width={640} height={400} alt={link.picture.alt} loading="lazy" decoding="async" />
+                  <img src={link.picture.src} width={640} height={400} alt={link.picture.alt} decoding="async" />
                 </span>
               </a>
             ))}

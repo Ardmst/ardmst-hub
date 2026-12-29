@@ -517,16 +517,24 @@ function biro() {
       else if (band) seat(mx);
       if (src !== wanted) {
         wanted = src;
+        if (imgs[shown].getAttribute('src') !== src) imgs[shown].className = '';
         next.alt = target.dataset.biroAlt || '';
         next.src = src;
         const swap = () => {
-          if (wanted !== src || imgs[shown] === next) return;
+          if (wanted !== src) return;
           imgs[shown].className = '';
           next.className = 'is-on';
-          shown = 1 - shown;
+          shown = imgs.indexOf(next);
         };
-        if (next.decode) next.decode().then(swap, noop);
-        else swap();
+        if (next.complete && next.naturalWidth > 0) swap();
+        else if (next.decode) {
+          next.decode().then(swap, () => {
+            if (next.complete && next.naturalWidth > 0) swap();
+            else next.addEventListener('load', swap, { once: true });
+          });
+        } else {
+          next.addEventListener('load', swap, { once: true });
+        }
       }
     } else if (kind === 'label') disc.textContent = target.dataset.biroLabel || '';
     root.dataset.state = state = kind;
