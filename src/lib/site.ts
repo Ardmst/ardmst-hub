@@ -16,9 +16,9 @@ export const SITE = {
   portfolio: "https://portofolio.ardmst.my.id",
   github: "https://github.com/Ardmst",
   linkedin: "https://linkedin.com/in/ardmst",
-  email: "contact@ardmst.my.id",
+  email: "business@ardmst.my.id",
   /** The invitation in the close opens a letter that already has its subject. */
-  inquiry: "mailto:contact@ardmst.my.id?subject=Project%20inquiry",
+  inquiry: "mailto:business@ardmst.my.id?subject=Project%20inquiry",
   title: "Ardmst — every site by Rifkhi Ardi Mustaqim",
   description:
     "Rifkhi Ardi Mustaqim (ardmst) builds web apps and games in Indonesia. This page is the door to every site he runs: his portfolio, his tools, GitHub, LinkedIn and email.",
