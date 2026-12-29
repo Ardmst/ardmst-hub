@@ -94,9 +94,8 @@ body { background: transparent; }
 
 .hero__top {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  column-gap: var(--gap);
   align-items: end;
   padding-block: 0.5rem var(--stand);
 }
@@ -106,31 +105,7 @@ body { background: transparent; }
   gap: clamp(1.25rem, 2vw, 1.75rem);
   justify-items: start;
 }
-.hero__lead { max-width: 30ch; text-wrap: pretty; }
-
-/*
- * The portrait: a 4:5 frame as tall as its row, against the right margin. The minimum
- * size keeps it on the page where a percentage height cannot be resolved; the maximum
- * keeps the ratio when the column, not the height, is the limit.
- */
-.hero__portrait {
-  grid-column: 2;
-  justify-self: end;
-  align-self: end;
-  height: 100%;
-  aspect-ratio: 4 / 5;
-  min-height: 11rem;
-  min-width: 8.8rem;
-  max-width: 100%;
-  max-height: min(42rem, calc((100vw - 2 * var(--margin) - var(--gap)) * 5 / 12 * 1.25));
-  margin: 0;
-}
-/* Held a little taller than its frame, so it can drift as the page leaves (see motion). */
-.hero__portrait > img {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 108%;
-}
+.hero__lead { max-width: 34ch; text-wrap: pretty; }
 
 /*
  * The name, fitted to the content box by measurement (--name-fit, theme.css): one line
@@ -288,18 +263,13 @@ body { background: transparent; }
 
 @keyframes hero-name { from { opacity: 0; transform: translateY(0.05em); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } }
-@keyframes hero-open { from { clip-path: inset(100% 0 0 0); } }
-@keyframes hero-settle { from { scale: 1.12; } }
-@keyframes portrait-drift { to { translate: 0 -7.4%; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* The first screen arrives in a second, without waiting for script: the name, the
-     sentence, the button, and the portrait opening upward from the name it stands on. */
+     sentence, and the button. */
   .js .hero .monument { animation: hero-name 800ms var(--ease) backwards; }
   .js .hero__lead { animation: hero-rise 620ms var(--ease) 220ms backwards; }
   .js .hero__go { animation: hero-rise 620ms var(--ease) 300ms backwards; }
-  .js .hero__portrait { animation: hero-open 1000ms var(--ease-wipe) 120ms backwards; }
-  .js .hero__portrait > img { animation: hero-settle 1700ms var(--ease-soft) 120ms backwards; }
 
   /* A door's picture opens from its top edge and settles, instead of rising like the text. */
   .js .doors .row__pic[data-rise] {
@@ -328,23 +298,6 @@ body { background: transparent; }
   }
 }
 
-/* Scroll-linked, on the compositor, where the browser has scroll timelines; still without them. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* The one moving picture: the portrait drifts up inside its frame as the first screen leaves. */
-    .hero__portrait > img {
-      animation: portrait-drift linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 100svh;
-    }
-    .js .hero__portrait > img {
-      animation: hero-settle 1700ms var(--ease-soft) 120ms backwards, portrait-drift linear both;
-      animation-timeline: auto, scroll(root block);
-      animation-range: normal, 0 100svh;
-    }
-  }
-}
-
 /* ---- wide screens: the two sentences take a line each ------------------------------------ */
 
 @media (min-width: 1200px) and (orientation: landscape) {
@@ -369,20 +322,12 @@ body { background: transparent; }
 @media (max-width: 720px), (orientation: portrait) {
   .hero__top {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(11rem, 1fr);
-    row-gap: 1.25rem;
+    grid-template-rows: auto;
+    align-items: end;
     padding-top: 0.75rem;
   }
-  .hero__say { align-self: start; }
+  .hero__say { align-self: end; }
   .hero__lead { max-width: 34ch; }
-  .hero__portrait {
-    grid-column: 1;
-    justify-self: stretch;
-    width: 100%;
-    aspect-ratio: auto;
-    max-height: none;
-  }
-  .hero__portrait > img { object-position: 50% 33%; }
 }
 
 /* ---- phone: its own rows ------------------------------------------------------------------- */

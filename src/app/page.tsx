@@ -32,7 +32,7 @@ export default function Page() {
       </header>
 
       <main>
-        {/* The first screen: the portrait and the sentence stand on the name. */}
+        {/* The first screen: the sentence and action stand on the name. */}
         <section className="hero" aria-labelledby="name">
           <div className="hero__top">
             <div className="hero__say">
@@ -43,18 +43,6 @@ export default function Page() {
                 See the portfolio
               </a>
             </div>
-            <figure className="hero__portrait pic">
-              <img
-                src="/portrait-800.webp"
-                srcSet="/portrait-480.webp 480w, /portrait-800.webp 800w"
-                sizes="(max-width: 720px) 92vw, (orientation: portrait) 96vw, 24vw"
-                width={800}
-                height={1000}
-                alt="Rifkhi Ardi Mustaqim in round glasses, photographed in black and white under a tree"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </figure>
           </div>
           <div className="hero__name">
             <h1 id="name" className="monument">
