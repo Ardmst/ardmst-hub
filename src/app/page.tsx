@@ -160,9 +160,6 @@ export default function Page() {
               </a>
             </div>
           </div>
-          <p className="monument" aria-hidden="true">
-            ARDMST
-          </p>
         </div>
       </footer>
     </>

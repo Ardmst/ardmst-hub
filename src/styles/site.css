@@ -227,6 +227,10 @@ body { background: transparent; }
 
 /* ---- footer support credit (compact Cartesia Startups lockup) ------------------------------- */
 
+.close {
+  min-height: 0;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
 .close__legal {
   align-items: center;
   flex-wrap: wrap;
